@@ -49,7 +49,7 @@ const Hero = () => {
             
             <div className="flex flex-wrap gap-4 justify-center md:justify-start animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
               <Button size="lg" variant="outline" className="border-2 border-primary text-primary hover:bg-primary hover:text-white dark:hover:text-primary-foreground">
-                <a target="_blank" href="https://drive.google.com/file/d/1neiup59iYp5thb0kdcifVVvcGRcQVasd/view?usp=sharing">CV</a>
+                <a target="_blank" href="https://drive.google.com/file/d/1BpXEZKWjDC_ODwqCvrMDL57ukpzT0EAL/view?usp=drive_link">CV</a>
               </Button>
             </div>
           </div>
