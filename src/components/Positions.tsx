@@ -24,7 +24,7 @@ const useScrollReveal = () => {
         }
       },
       {
-        threshold: 0.1, // Trigger when 10% of the element is visible
+        threshold: 0.1,
       }
     );
 
@@ -80,7 +80,6 @@ const PositionAlignSetting = () => {
 
   return (
     <section id="PositionAlignSetting" className="py-32 bg-background/95 relative overflow-hidden">
-      {/* Decorative Blobs - slightly different positions for variety */}
       <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -z-10"></div>
       
@@ -97,59 +96,58 @@ const PositionAlignSetting = () => {
           </p>
         </div>
 
-        {/* Responsive Layout for Horizontal Cards */}
         <div className="space-y-8 max-w-4xl mx-auto">
-  {PositionAlignSettings.map((exp, index) => {
-    const { ref, isVisible } = useScrollReveal();
-    return (
-      <div
-        key={index}
-        ref={ref}
-        className={`transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
-        style={{ transitionDelay: `${index * 0.1}s` }}
-      >
-        <Card className="group bg-card/80 backdrop-blur-sm border border-border/20 p-6 rounded-2xl flex flex-col md:flex-row items-center gap-6 md:gap-8 transition-all duration-300 ease-in-out hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2">
-          {/* Image */}
-          <img
-            src={exp.image}
-            alt={exp.role}
-            className="w-32  h-32 md:w-36 md:h-36 rounded-full object-cover flex-shrink-0 border-4 border-primary/20 group-hover:border-primary transition-all duration-300"
-          />
-          
-          {/* Content */}
-          <div className="flex-1 text-center md:text-left">
-            <h3 className="text-foreground text-2xl font-bold mb-1">{exp.role}</h3>
-            <p className="text-primary font-semibold text-sm flex items-center justify-center md:justify-start gap-2 mb-3">
-              <Briefcase className="w-4 h-4" /> {exp.organization}
-            </p>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              {exp.description}
-            </p>
-            
-            {/* Links */}
-            <div className="flex items-center justify-center md:justify-start gap-4 mt-2">
-              {exp.links.map((link, linkIdx) => (
-                <a 
-                  key={linkIdx} 
-                  href={link.url} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-foreground flex items-center gap-2 hover:text-primary transition-colors text-sm font-medium"
-                >
-                  <ExternalLink className="w-4 h-4" /> {link.name}
-                </a>
-              ))}
-            </div>
-          </div>
-        </Card>
-      </div>
-    );
-  })}
-</div>
+          {PositionAlignSettings.map((exp, index) => {
+            const { ref, isVisible } = useScrollReveal();
+            return (
+              <div
+                key={index}
+                ref={ref}
+                className={`transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+                style={{ transitionDelay: `${index * 0.1}s` }}
+              >
+                {/* --- MODIFICATION: Adjusted padding, gap, and flex-direction --- */}
+                <Card className="group bg-card/80 backdrop-blur-sm border border-border/20 p-4 md:p-6 rounded-2xl flex flex-row items-center gap-4 md:gap-8 transition-all duration-300 ease-in-out hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2">
+                  {/* --- MODIFICATION: Smaller image on mobile --- */}
+                  <img
+                    src={exp.image}
+                    alt={exp.role}
+                    className="w-24 h-24 md:w-36 md:h-36 rounded-full object-cover flex-shrink-0 border-4 border-primary/20 group-hover:border-primary transition-all duration-300"
+                  />
+                  
+                  {/* --- MODIFICATION: Text is now left-aligned on all screens --- */}
+                  <div className="flex-1 text-left">
+                    {/* --- MODIFICATION: Smaller heading on mobile --- */}
+                    <h3 className="text-foreground text-xl md:text-2xl font-bold mb-1">{exp.role}</h3>
+                    <p className="text-primary font-semibold text-sm flex items-center justify-start gap-2 mb-3">
+                      <Briefcase className="w-4 h-4" /> {exp.organization}
+                    </p>
+                    <p className="text-xs sm:text-lg text-muted-foreground leading-relaxed mb-4">
+                      {exp.description}
+                    </p>
+                    
+                    <div className="flex items-center justify-start gap-4 mt-2">
+                      {exp.links.map((link, linkIdx) => (
+                        <a 
+                          key={linkIdx} 
+                          href={link.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="text-foreground flex items-center gap-2 hover:text-primary transition-colors text-sm font-medium"
+                        >
+                          <ExternalLink className="w-4 h-4" /> {link.name}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 };
 
 export default PositionAlignSetting;
-
